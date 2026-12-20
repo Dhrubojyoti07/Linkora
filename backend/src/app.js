@@ -37,6 +37,7 @@ app.use(
       if (env.allowedOrigins.includes(normalized)) {
         return callback(null, true);
       }
+      console.warn(`[CORS] Blocked origin "${normalized}". Allowed: ${env.allowedOrigins.join(', ')}`);
       return callback(new AppError('Origin not allowed by CORS policy', 403, 'CORS_BLOCKED'));
     },
     credentials: true,

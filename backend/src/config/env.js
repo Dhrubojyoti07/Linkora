@@ -107,9 +107,16 @@ function validateEnv(rawEnv = process.env) {
   }
 
   const data = parsed.data;
-  const allowedOrigins = data.CLIENT_URL.split(',')
+  const parsedOrigins = data.CLIENT_URL.split(',')
     .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
+
+  const devLocalOrigins =
+    data.NODE_ENV === 'development'
+      ? ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:5174']
+      : [];
+
+  const allowedOrigins = Array.from(new Set([...parsedOrigins, ...devLocalOrigins]));
 
   return {
     nodeEnv: data.NODE_ENV,
