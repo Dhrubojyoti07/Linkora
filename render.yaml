@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: linkora-api
+    runtime: node
+    plan: starter
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_DB_NAME
+        value: linkora
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+      - key: CSRF_SECRET
+        sync: false
+      - key: ANALYTICS_IP_SALT
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: APP_BASE_URL
+        sync: false
+      - key: COOKIE_DOMAIN
+        sync: false
