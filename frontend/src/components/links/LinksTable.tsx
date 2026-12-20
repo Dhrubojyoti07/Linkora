@@ -101,15 +101,15 @@ export function LinksTable({
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[740px] border-collapse text-left">
+      <table className="w-full min-w-[620px] border-collapse text-left">
         <thead>
           <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:border-[#1E293B] dark:text-slate-400">
-            <th className="py-3 pr-4">Short Link</th>
-            <th className="px-4 py-3">Destination</th>
-            <th className="px-4 py-3">Status</th>
-            <th className="px-4 py-3 text-right">Clicks</th>
-            <th className="px-4 py-3">Created</th>
-            <th className="py-3 pl-4 text-right">Actions</th>
+            <th className="py-3 pr-3">Short Link</th>
+            <th className="px-3 py-3">Destination</th>
+            <th className="px-3 py-3">Status</th>
+            <th className="px-3 py-3 text-right">Clicks</th>
+            <th className="px-3 py-3">Created</th>
+            <th className="py-3 pl-3 text-right">Actions</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B]">
@@ -121,39 +121,40 @@ export function LinksTable({
               transition={{ duration: 0.18, delay: Math.min(index * 0.03, 0.25) }}
               className="group transition-colors hover:bg-[#F8FAFC] dark:hover:bg-white/[0.03]"
             >
-              <td className="py-3.5 pr-4 align-middle">
-                <div className="flex items-center gap-2">
+              <td className="max-w-[190px] py-3.5 pr-3 align-middle">
+                <div className="flex items-center gap-1.5">
                   <a
                     href={link.shortUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#2563EB] hover:underline"
+                    title={`/${link.shortCode}`}
+                    className="inline-flex min-w-0 items-center gap-1 font-mono text-xs font-semibold text-[#2563EB] hover:underline"
                   >
-                    /{link.shortCode}
-                    <HugeiconsIcon icon={ArrowUpRight01Icon} size={13} />
+                    <span className="truncate">/{link.shortCode}</span>
+                    <HugeiconsIcon icon={ArrowUpRight01Icon} size={13} className="shrink-0" />
                   </a>
                   {link.hasPassword ? (
                     <span
                       title="Password protected"
-                      className="inline-flex items-center rounded bg-[#EFF6FF] p-1 text-[#2563EB] dark:bg-[#2563EB]/15"
+                      className="inline-flex shrink-0 items-center rounded bg-[#EFF6FF] p-1 text-[#2563EB] dark:bg-[#2563EB]/15"
                     >
                       <HugeiconsIcon icon={LockIcon} size={12} />
                     </span>
                   ) : null}
                 </div>
                 {link.title ? (
-                  <p className="mt-0.5 max-w-[200px] truncate text-xs font-medium text-[#0B0D12] dark:text-slate-100">
+                  <p className="mt-0.5 truncate text-xs font-medium text-[#0B0D12] dark:text-slate-100">
                     {link.title}
                   </p>
                 ) : null}
               </td>
 
-              <td className="px-4 py-3.5 align-middle">
+              <td className="max-w-[200px] px-3 py-3.5 align-middle xl:max-w-[240px]">
                 <p
                   title={link.originalUrl}
-                  className="max-w-[260px] truncate font-mono text-xs text-[#64748B] dark:text-slate-400"
+                  className="truncate font-mono text-xs text-[#64748B] dark:text-slate-400"
                 >
-                  {truncateUrl(link.originalUrl, 44)}
+                  {truncateUrl(link.originalUrl, 40)}
                 </p>
                 {link.expiresAt ? (
                   <p className="mt-0.5 text-[11px] text-[#94A3B8] dark:text-slate-500">
@@ -162,11 +163,11 @@ export function LinksTable({
                 ) : null}
               </td>
 
-              <td className="px-4 py-3.5 align-middle">
+              <td className="whitespace-nowrap px-3 py-3.5 align-middle">
                 <StatusBadge status={link.effectiveStatus} />
               </td>
 
-              <td className="px-4 py-3.5 text-right align-middle">
+              <td className="whitespace-nowrap px-3 py-3.5 text-right align-middle">
                 <span className="font-mono text-sm font-semibold text-[#0B0D12] dark:text-slate-100">
                   {formatNumber(link.clickCount)}
                 </span>
@@ -175,12 +176,12 @@ export function LinksTable({
                 </p>
               </td>
 
-              <td className="px-4 py-3.5 align-middle text-xs text-[#64748B] dark:text-slate-400">
+              <td className="whitespace-nowrap px-3 py-3.5 align-middle text-xs text-[#64748B] dark:text-slate-400">
                 {formatDate(link.createdAt)}
               </td>
 
-              <td className="py-3.5 pl-4 text-right align-middle">
-                <div className="inline-flex items-center justify-end gap-1">
+              <td className="whitespace-nowrap py-3.5 pl-3 text-right align-middle">
+                <div className="inline-flex items-center justify-end gap-0.5">
                   <Button
                     type="button"
                     variant="ghost"
